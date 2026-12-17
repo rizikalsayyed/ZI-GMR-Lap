@@ -1,0 +1,42 @@
+\begin{table*}[t]
+\centering
+\caption{Internal clustering evaluation on three telecom datasets.
+$K$: number of clusters; Sil$_X$: Silhouette in feature space;
+Sil$_R$: Silhouette in responsibility space;
+DBI: Davies--Bouldin Index ($\downarrow$); CH: Calinski--Harabasz ($\uparrow$);
+$Q$: graph modularity ($\uparrow$).
+Best values per metric are \textbf{bolded}.
+DBSCAN and OPTICS are omitted on TIM (224K rows) because their $O(n^2)$
+distance matrices exceed available memory.}
+\label{tab:table2}
+\small
+\begin{tabular}{ll rrrrrr}
+\toprule
+Dataset & Method & $K$ & Sil$_X$~$\uparrow$ & Sil$_R$~$\uparrow$ & DBI~$\downarrow$ & CH~$\uparrow$ & $Q$~$\uparrow$ \\
+\midrule
+ND & ZI-GMR-Lap & 21 & 0.099 & \textbf{0.968} & 3.42 & 103.7 & 0.169 \\
+ & KMeans & 4 & \textbf{0.371} & 0.829 & 1.12 & \textbf{594.3} & 0.213 \\
+ & GMM & 3 & 0.311 & 0.715 & 1.56 & 439.3 & 0.214 \\
+ & Agglomerative & 4 & 0.363 & 0.789 & 1.10 & 532.6 & 0.186 \\
+ & Spectral & 2 & 0.286 & 0.891 & \textbf{1.07} & 444.7 & 0.188 \\
+ & DBSCAN & 209 & -0.033 & 0.031 & 1.38 & 2.6 & \textbf{0.287} \\
+ & OPTICS & 283 & -0.043 & 0.031 & 1.41 & 2.8 & 0.259 \\
+\midrule
+RM & ZI-GMR-Lap & 18 & 0.321 & \textbf{0.993} & 3.35 & 270.3 & 0.010 \\
+ & KMeans & 4 & 0.440 & 0.899 & 0.88 & \textbf{4400} & 0.001 \\
+ & GMM & 2 & 0.054 & 0.274 & 3.76 & 679.0 & \textbf{0.159} \\
+ & Agglomerative & 2 & 0.421 & 0.961 & 0.88 & 4333 & 0.001 \\
+ & Spectral & 2 & 0.392 & 0.930 & 0.87 & 3538 & 0.000 \\
+ & DBSCAN & 2 & \textbf{0.549} & 0.989 & \textbf{0.79} & 887.9 & 0.003 \\
+ & OPTICS & 1910 & -0.303 & -0.339 & 2.41 & 2.8 & 0.038 \\
+\midrule
+TIM & ZI-GMR-Lap & 3 & 0.510 & \textbf{0.982} & 1.51 & 14190 & 0.127 \\
+ & KMeans & 2 & 0.465 & 0.886 & 0.94 & \textbf{39065} & \textbf{0.332} \\
+ & GMM & 2.6 & 0.313 & 0.686 & 0.92 & 7816 & 0.067 \\
+ & Agglomerative & 2 & \textbf{0.538} & 0.866 & \textbf{0.77} & 32026 & 0.154 \\
+ & Spectral & 3 & 0.373 & 0.842 & 0.83 & 21879 & 0.251 \\
+ & DBSCAN & \multicolumn{6}{c}{---} \\
+ & OPTICS & \multicolumn{6}{c}{---} \\
+\bottomrule
+\end{tabular}
+\end{table*}
