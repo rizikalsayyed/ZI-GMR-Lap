@@ -1,0 +1,38 @@
+dataset: ND
+features_file: nd_processed_for_rerun.csv
+edges_file: nd_graph_prior_edges.csv
+timestamp_col: window_start
+entity_col: user_id
+edge_src: u
+edge_dst: v
+zero_mask_rule: nonzero_call_count
+
+k_grid: [15, 20, 25, 30, 40]
+lambda_grid: [0.0, 0.0001, 0.0003, 0.001, 0.003]
+
+count_columns:
+  - call_count
+  - nonzero_call_count
+  - incoming_count
+  - outgoing_count
+  - unique_contacts
+
+duration_columns:
+  - total_duration
+  - mean_duration
+  - std_duration
+  - max_duration
+  - total_ring_time
+  - mean_ring_time
+
+categorical_columns:
+  - hour_bin
+  - is_weekend
+  - day_of_week_bin
+
+exclude_columns:
+  - window_start
+  - user_id
+  - zero_mask
+  - window_id
+  - observation_index

@@ -1,0 +1,39 @@
+dataset: RM
+features_file: rm_cell_processed_v12.csv
+edges_file: rm_cell_graph_prior_v12.csv
+timestamp_col: timestamp
+entity_col: node_id
+edge_src: cell_u
+edge_dst: cell_v
+zero_mask_rule: zero_duration_flag
+
+k_grid: [10, 12, 15, 18, 20]
+lambda_grid: [0.1, 0.2, 0.3, 0.4, 0.6]
+
+count_columns:
+  - zdcf_count
+  - non_zdcf_count
+  - total_call_count
+  - unique_callees
+  - unique_callers
+
+duration_columns:
+  - total_duration
+  - mean_duration
+  - std_duration
+  - max_duration
+  - total_ring_time
+  - mean_ring_time
+
+categorical_columns:
+  - hour_bin
+  - is_weekend
+  - area_id
+
+exclude_columns:
+  - timestamp
+  - node_id
+  - zero_mask
+  - zero_duration_flag
+  - window_id
+  - observation_index
